@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi[wght].woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+
+    /* Ismael Express — Dark industrial theme with amber accent */
+    --background: 0.14 0.008 250;
+    --foreground: 0.97 0.005 90;
+
+    --card: 0.18 0.01 250;
+    --card-foreground: 0.97 0.005 90;
+
+    --popover: 0.18 0.01 250;
+    --popover-foreground: 0.97 0.005 90;
+
+    /* Amber/orange primary */
+    --primary: 0.72 0.18 55;
+    --primary-foreground: 0.10 0.008 250;
+
+    --secondary: 0.22 0.012 250;
+    --secondary-foreground: 0.90 0.005 90;
+
+    --muted: 0.22 0.012 250;
+    --muted-foreground: 0.60 0.01 250;
+
+    --accent: 0.72 0.18 55;
+    --accent-foreground: 0.10 0.008 250;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.28 0.015 250;
+    --input: 0.24 0.012 250;
+    --ring: 0.72 0.18 55;
+
+    --chart-1: 0.72 0.18 55;
+    --chart-2: 0.65 0.15 200;
+    --chart-3: 0.55 0.12 150;
+    --chart-4: 0.80 0.16 80;
+    --chart-5: 0.60 0.14 300;
+
+    --sidebar: 0.16 0.009 250;
+    --sidebar-foreground: 0.97 0.005 90;
+    --sidebar-primary: 0.72 0.18 55;
+    --sidebar-primary-foreground: 0.10 0.008 250;
+    --sidebar-accent: 0.22 0.012 250;
+    --sidebar-accent-foreground: 0.90 0.005 90;
+    --sidebar-border: 0.28 0.015 250;
+    --sidebar-ring: 0.72 0.18 55;
+
+    /* Custom brand tokens */
+    --amber: 0.72 0.18 55;
+    --amber-bright: 0.80 0.20 60;
+    --amber-dim: 0.55 0.14 55;
+    --surface-raised: 0.20 0.011 250;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", system-ui, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  .text-amber {
+    color: oklch(var(--amber));
+  }
+
+  .bg-amber {
+    background-color: oklch(var(--amber));
+  }
+
+  .bg-amber-bright {
+    background-color: oklch(var(--amber-bright));
+  }
+
+  .border-amber {
+    border-color: oklch(var(--amber));
+  }
+
+  .hero-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, oklch(0.22 0.05 55 / 0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, oklch(0.20 0.03 250 / 0.5) 0%, transparent 60%),
+      oklch(0.12 0.01 250);
+  }
+
+  .section-stripe {
+    background: repeating-linear-gradient(
+      -45deg,
+      oklch(var(--amber) / 0.06) 0px,
+      oklch(var(--amber) / 0.06) 2px,
+      transparent 2px,
+      transparent 20px
+    );
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 0 1px oklch(var(--amber) / 0.4), 0 8px 32px oklch(0 0 0 / 0.4);
+  }
+
+  .noise-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+  }
+}
