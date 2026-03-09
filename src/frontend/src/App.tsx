@@ -1206,6 +1206,82 @@ function ExploreProductsPage({ onBack }: { onBack: () => void }) {
         </div>
       </section>
 
+      {/* ── JOS. A. BANK Products ── */}
+      <section
+        data-ocid="explore.josbank.section"
+        className="py-20 bg-background"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Brand Logo Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col items-center mb-12"
+          >
+            <div className="bg-white rounded-2xl px-12 py-8 border border-border shadow-sm mb-6 inline-flex items-center justify-center">
+              <img
+                src="/assets/generated/jos-a-bank-logo-transparent.dim_300x150.png"
+                alt="JOS. A. BANK logo"
+                className="h-20 w-auto object-contain max-w-xs"
+              />
+            </div>
+            <p className="text-xs font-bold tracking-widest uppercase text-amber mb-2">
+              Featured Brand
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-black text-foreground text-center mb-3">
+              JOS. A. BANK Collection
+            </h2>
+            <p className="text-muted-foreground max-w-lg text-center">
+              Premium menswear and tailored suits for the modern gentleman.
+            </p>
+          </motion.div>
+
+          {/* Products Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <motion.div
+              data-ocid="explore.josbank.item.1"
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5 }}
+              whileHover={{ y: -4 }}
+              className="bg-card border border-border rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:border-amber/40 hover:shadow-lg"
+            >
+              <div className="bg-white h-80 flex items-center justify-center overflow-hidden">
+                <img
+                  src="/assets/uploads/suit-1.png"
+                  alt="Premium Suit Blazer"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-5">
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <h3 className="font-display font-bold text-lg text-foreground">
+                    Premium Blazer
+                  </h3>
+                  <span className="shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber/15 text-amber border border-amber/25">
+                    New
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Tailored-fit blazer in a classic neutral tone. Perfect for
+                  business or smart casual.
+                </p>
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-amber hover:text-amber-bright transition-colors group-hover:gap-3"
+                >
+                  View Details
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* ── Product Categories ── */}
       <section className="py-20 bg-card relative overflow-hidden">
         <div className="absolute inset-0 section-stripe opacity-20" />
